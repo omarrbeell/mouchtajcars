@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>MOCHTAJECARS | Location de Voitures Rabat</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #f26822;
+            --dark-blue: #0b192c;
+            --white: #ffffff;
+            --whatsapp: #25D366;
+            --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--dark-blue);
+            color: var(--white);
+            overflow-x: hidden;
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            background: rgba(11, 25, 44, 0.95);
+            backdrop-filter: blur(15px);
+            border-bottom: 2px solid var(--primary);
+            padding: 10px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-links { display: flex; list-style: none; gap: 20px; flex: 1; }
+        .nav-links a {
+            text-decoration: none;
+            color: var(--white);
+            font-weight: 700;
+            font-size: 17px;
+            text-transform: uppercase;
+        }
+        .nav-links a:hover { color: var(--primary); }
+
+        .logo-section { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+        .logo-circle {
+            width: 60px; height: 60px;
+            border-radius: 50%;
+            border: 2px solid var(--primary);
+            background: #fff;
+            overflow: hidden;
+            display: flex; justify-content: center; align-items: center;
+        }
+        .logo-circle img { width: 85%; height: 85%; object-fit: contain; }
+        .brand-title { font-size: 18px; font-weight: 800; color: #fff; }
+
+        /* --- HERO SECTION --- */
+        header {
+            height: 70vh;
+            width: 100%;
+            margin-top: 80px;
+            background: linear-gradient(rgba(11, 25, 44, 0.5), rgba(11, 25, 44, 0.7)), 
+                        url('img/car.jpeg') center center / cover no-repeat;
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            text-align: center;
+            border-bottom: 3px solid var(--primary);
+        }
+
+        .hero-content { width: 100%; }
+        .hero-content h1 { font-size: clamp(35px, 6vw, 65px); font-weight: 900; color: #fff; margin-bottom: 5px; }
+        .hero-content h2 { font-family: 'Cairo'; font-size: clamp(24px, 4vw, 42px); color: var(--primary); text-align: center; }
+
+        /* --- FLEET --- */
+        .fleet-container { padding: 50px 5%; max-width: 1400px; margin: auto; }
+        .section-title { text-align: center; font-size: 38px; margin-bottom: 50px; font-weight: 800; }
+        .section-title span { color: var(--primary); }
+
+        .fleet-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+        }
+
+        .car-card {
+            background: #1a2a40;
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        /* صور السيارات الكبيرة (PC) */
+        .car-img {
+            width: 100%; height: 300px; 
+            object-fit: contain;
+            margin: 20px 0;
+            filter: drop-shadow(0 15px 15px rgba(0,0,0,0.4));
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .car-img:hover { transform: scale(1.05); }
+
+        .btn-wa-direct {
+            background: var(--whatsapp);
+            color: #fff;
+            text-decoration: none;
+            padding: 12px 25px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-family: 'Cairo';
+            display: flex; align-items: center; gap: 10px; justify-content: center;
+        }
+
+        /* --- FLOATING WA --- */
+        .floating-wa {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background: var(--whatsapp);
+            color: white;
+            width: 60px; height: 60px;
+            border-radius: 50%;
+            display: flex; justify-content: center; align-items: center;
+            font-size: 32px;
+            box-shadow: 0 5px 20px rgba(37, 211, 102, 0.4);
+            z-index: 2000;
+        }
+
+        /* --- MOBILE REFINEMENTS --- */
+        @media (max-width: 768px) {
+            header { height: 19vh; margin-top: 145px; } 
+            
+            .hero-content h1 { margin-bottom: -4px; font-size: 26px; }
+            .hero-content h2 { font-size: 20px; margin-top: 0; width: 100%; text-align: center; }
+
+            nav { padding: 10px; }
+            .nav-links a { font-size: 13px; }
+            
+            .logo-section { flex-direction: column; gap: 2px; }
+            .logo-circle { width: 45px; height: 45px; }
+            .brand-title { font-size: 11px; text-align: center; }
+
+            .fleet-grid { grid-template-columns: 1fr; }
+            
+            /* تكبير صور السيارات في الموبايل بـ 30% إضافية (من 210px إلى 280px) */
+            .car-img { height: 280px; margin: 15px 0; }
+        }
+
+        .services-min {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 12px; padding: 30px 5%; max-width: 900px; margin: auto;
+        }
+        .s-box {
+            background: rgba(255,255,255,0.03);
+            border: 1px dashed var(--primary);
+            border-radius: 12px; padding: 15px; text-align: center;
+        }
+        .s-box i { font-size: 22px; color: var(--primary); margin-bottom: 8px; }
+        .s-box h4 { font-size: 11px; font-family: 'Cairo'; }
+
+        footer { background: #050b14; padding: 30px; text-align: center; border-top: 2px solid var(--primary); font-size: 14px; }
+    </style>
+</head>
+<body>
+
+    <!-- NAVIGATION -->
+    <nav>
+        <ul class="nav-links">
+            <li><a href="#home">Accueil</a></li>
+            <li><a href="#flotte">Services</a></li>
+            <li><a href="https://wa.me/212635800752" target="_blank">Contact</a></li>
+        </ul>
+
+        <a href="#" class="logo-section">
+            <div class="logo-circle">
+                <img src="img/logo.png" alt="Logo">
+            </div>
+            <div class="brand-text-pc">
+                <span class="brand-title">MOCHTAJECARS</span>
+            </div>
+        </a>
+    </nav>
+
+    <!-- HERO -->
+    <header id="home">
+        <div class="hero-content">
+            <h1>MOCHTAJECARS</h1>
+            <h2>كراء السيارات بأثمنة مناسبة</h2>
+        </div>
+    </header>
+
+    <!-- FLEET -->
+    <section class="fleet-container" id="flotte">
+        <h2 class="section-title">Notre <span>Flotte</span></h2>
+        <div class="fleet-grid">
+            <div class="car-card">
+                <div class="car-model" style="font-size:26px; font-weight:800; color:var(--primary);">CLIO 5</div>
+                <p style="color:#aaa;">Renault • Économique</p>
+                <img src="img/CLIO5.png" class="car-img" onclick="openModal('img/CLIO5.png', 'Clio 5')">
+                <a href="https://wa.me/212635800752?text=Je veux réserver la Clio 5" class="btn-wa-direct" target="_blank">
+                    <i class="fab fa-whatsapp"></i> احجز الآن
+                </a>
+            </div>
+
+            <div class="car-card">
+                <div class="car-model" style="font-size:26px; font-weight:800; color:var(--primary);">LOGAN</div>
+                <p style="color:#aaa;">Dacia • Pratique</p>
+                <img src="img/LOGAN.png" class="car-img" onclick="openModal('img/LOGAN.png', 'Dacia Logan')">
+                <a href="https://wa.me/212635800752?text=Je veux réserver la Dacia Logan" class="btn-wa-direct" target="_blank">
+                    <i class="fab fa-whatsapp"></i> احجز الآن
+                </a>
+            </div>
+
+            <div class="car-card">
+                <div class="car-model" style="font-size:26px; font-weight:800; color:var(--primary);">PEUGEOT 208</div>
+                <p style="color:#aaa;">Peugeot • Moderne</p>
+                <img src="img/208.png" class="car-img" onclick="openModal('img/208.png', 'Peugeot 208')">
+                <a href="https://wa.me/212635800752?text=Je veux réserver la Peugeot 208" class="btn-wa-direct" target="_blank">
+                    <i class="fab fa-whatsapp"></i> احجز الآن
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FLOATING WA -->
+    <a href="https://wa.me/212635800752" class="floating-wa" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- SERVICES -->
+    <section class="services-min">
+        <div class="s-box"><i class="fas fa-truck"></i><h4>Livraison</h4></div>
+        <div class="s-box"><i class="fas fa-shield-alt"></i><h4>Assurance</h4></div>
+        <div class="s-box"><i class="fas fa-car"></i><h4>Récents</h4></div>
+        <div class="s-box"><i class="fas fa-clock"></i><h4>24h/7</h4></div>
+    </section>
+
+    <footer>
+        <p>© 2024 MOCHTAJECARS Rabat | 06 35 80 07 52</p>
+    </footer>
+
+    <!-- MODAL -->
+    <div id="imgModal" class="modal" style="display:none; position:fixed; z-index:3000; left:0; top:0; width:100%; height:100%; background:rgba(0,0,0,0.9); justify-content:center; align-items:center; flex-direction:column;" onclick="this.style.display='none'">
+        <img id="modalImg" style="max-width:90%; max-height:70vh; object-fit:contain; margin-bottom:20px;">
+        <a id="modalWa" href="#" class="btn-wa-direct" style="padding:15px 40px; font-size:20px; background:#25D366; color:white; text-decoration:none; border-radius:15px;">
+            <i class="fab fa-whatsapp"></i> حجز الآن
+        </a>
+    </div>
+
+    <script>
+        function openModal(src, name) {
+            const modal = document.getElementById('imgModal');
+            document.getElementById('modalImg').src = src;
+            document.getElementById('modalWa').href = `https://wa.me/212635800752?text=Bonjour, je souhaite réserver la ${name}`;
+            modal.style.display = 'flex';
+        }
+    </script>
+
+</body>
+</html>
